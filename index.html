@@ -42,15 +42,26 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,10,13,.92);backdrop-f
 .cartbtn span{position:absolute;top:-4px;right:-4px;background:var(--pink);color:#fff;font-size:12px;font-weight:700;min-width:22px;height:22px;border-radius:11px;display:grid;place-items:center;padding:0 5px}
 @media(max-width:860px){.links{display:none}.cartbtn{margin-left:auto}}
 /* héros */
-.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 80% 20%,#3a0a24 0%,var(--bg) 60%)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
-.hero h1{font-size:clamp(38px,5.6vw,68px)}
-.hero p{font-size:18px;color:var(--mute);margin:22px 0 30px;max-width:46ch}
+.hero{position:relative;overflow:hidden;min-height:min(92vh,860px);display:flex;align-items:center;background:#000;isolation:isolate}
+.slides{position:absolute;inset:0;z-index:-2}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center 22%;opacity:0;transform:scale(1.14);transition:opacity 1.8s ease,transform 8s ease-out,filter 1.8s ease;filter:blur(6px) saturate(1.1)}
+.slide.on{opacity:1;transform:scale(1);filter:none}
+.slide.alt{transform:scale(1.14) translateX(-3%)}
+.slide.alt.on{transform:scale(1.02) translateX(2%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,10,13,.94) 0%,rgba(11,10,13,.72) 42%,rgba(11,10,13,.18) 75%,rgba(11,10,13,.35) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 22%)}
+.hero .wrap{width:100%}
+.hero .txt{max-width:620px}
+.hero h1{font-size:clamp(38px,5.6vw,68px);text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.hero p{font-size:18px;color:#E4DEE6;margin:22px 0 30px;max-width:46ch}
 .hero .acts{display:flex;gap:14px;flex-wrap:wrap}
-.crest{position:relative;aspect-ratio:1;max-width:460px;width:100%;justify-self:center}
-.crest img{position:relative;width:100%;height:100%;object-fit:cover;border-radius:50%;box-shadow:0 0 0 1px var(--line),0 30px 90px rgba(232,23,127,.35)}
-.crest::before{content:"";position:absolute;inset:-22px;border-radius:50%;border:1px solid var(--line)}
-@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.crest{max-width:300px;order:-1}}
+.hero .txt>*{animation:rise 1.1s ease both}.hero .txt>p{animation-delay:.2s}.hero .txt>.acts{animation-delay:.4s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.dots{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;gap:4px}
+.dots button{width:44px;height:44px;border:0;background:transparent;display:grid;place-items:center;padding:0}
+.dots button::after{content:"";width:10px;height:10px;border-radius:5px;background:rgba(255,255,255,.45);transition:width .4s,background .4s}
+.dots button[aria-current=true]::after{width:30px;background:var(--pink)}
+@media(max-width:760px){.hero{min-height:86vh;align-items:flex-end;padding-bottom:90px}.hero::before{background:linear-gradient(0deg,rgba(11,10,13,.97) 0%,rgba(11,10,13,.75) 45%,rgba(11,10,13,.1) 80%)}.slide{background-position:center 15%}}
+@media(prefers-reduced-motion:reduce){.slide,.slide.on,.slide.alt.on{transform:none;filter:none}.hero .txt>*{animation:none}}
 /* univers */
 .cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px}
 .cat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 22px;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:12px;transition:transform .2s,border-color .2s}
@@ -132,9 +143,15 @@ footer{padding:28px max(5vw,16px);text-align:center;color:var(--mute);font-size:
   </nav>
 </header>
 
-<section class="band hero" id="accueil">
+<section class="band hero" id="accueil" aria-label="Accueil">
+  <div class="slides" id="slides" aria-hidden="true">
+    <div class="slide" style="background-image:url('img/abaya1.jpg')"></div>
+    <div class="slide alt" style="background-image:url('img/abaya2.jpg')"></div>
+    <div class="slide" style="background-image:url('img/abaya3.jpg')"></div>
+    <div class="slide alt" style="background-image:url('img/abaya4.jpg')"></div>
+  </div>
   <div class="wrap">
-    <div>
+    <div class="txt">
       <h1>Maison de l’élégance et du bien-être au féminin</h1>
       <p>Abayas de Dubaï et du Maroc, parfums de Dubaï, sacs de marque, beauté et bien-être. Chaque pièce est choisie avec soin pour que vous vous sentiez belle, sûre de vous et unique.</p>
       <div class="acts">
@@ -142,8 +159,8 @@ footer{padding:28px max(5vw,16px);text-align:center;color:var(--mute);font-size:
         <a class="btn ghost" href="https://wa.me/221777379366">Écrire sur WhatsApp</a>
       </div>
     </div>
-    <div class="crest"><img src="logo.jpg" alt="Logo Neta Prestige, monogramme NP couronné"></div>
   </div>
+  <div class="dots" id="dots" role="group" aria-label="Choisir une image"></div>
 </section>
 
 <section class="band" id="univers">
@@ -309,6 +326,19 @@ footer{padding:28px max(5vw,16px);text-align:center;color:var(--mute);font-size:
     $('#err').innerHTML = `<a href="${url}" target="_blank" rel="noopener">Si WhatsApp ne s’ouvre pas, touchez ici pour envoyer la commande</a>`;
     try { window.open(url, '_blank') || (location.href = url); } catch(err) {}
   });
+
+  /* diaporama du héros */
+  const slides = [...document.querySelectorAll('.slide')];
+  let cur = 0, timer;
+  $('#dots').innerHTML = slides.map((_,i) => `<button data-slide="${i}" aria-label="Image ${i+1}"></button>`).join('');
+  const show = i => {
+    slides[cur].classList.remove('on'); cur = (i + slides.length) % slides.length;
+    void slides[cur].offsetWidth; slides[cur].classList.add('on');
+    document.querySelectorAll('[data-slide]').forEach((b,j) => b.setAttribute('aria-current', j===cur));
+  };
+  const play = () => { clearInterval(timer); timer = setInterval(() => show(cur+1), 6500); };
+  $('#dots').addEventListener('click', e => { const b = e.target.closest('[data-slide]'); if (b) { show(+b.dataset.slide); play(); } });
+  slides[0].classList.add('on'); show(0); play();
 
   $('#yr').textContent = new Date().getFullYear();
   renderFilters(); renderGrid(); renderCart();

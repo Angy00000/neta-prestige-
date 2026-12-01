@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neta Prestige — Boutique</title>
+<meta name="description" content="Neta Prestige : abayas de Dubaï et du Maroc, parfums de Dubaï, sacs de marque, beauté et bien-être. Commandez sur WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: élégant, féminin, luxe accessible — peu de couleurs, beaucoup d'air
+   IDEA: une boutique-écrin, comme un coffret noir doublé de satin fuchsia
+   PICTURE: le monogramme NP couronné en grand, posé sur un drapé de satin
+   COLOUR and TYPE: noir profond, fuchsia, blanc argenté — Cinzel (comme le logo) + Montserrat
+   LAYOUT: bandeau, héros, univers, boutique filtrable, histoire, paiement, contact */
+:root{color-scheme:dark;--bg:#0B0A0D;--bg2:#141217;--card:#1A171D;--ink:#F3F0F4;--mute:#B9B2BD;--pink:#E8177F;--pink2:#FF6FB0;--line:rgba(232,23,127,.28)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--pink2)}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.2vw,46px)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,6vw,96px) max(5vw,16px)}
+.lead{color:var(--mute);max-width:62ch}
+button{font:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 26px;border-radius:999px;border:0;background:var(--pink);color:#fff;font-weight:600;text-decoration:none;transition:background .2s}
+.btn:hover{background:#c90f6b}
+.btn.ghost{background:transparent;border:1.5px solid var(--pink);color:var(--ink)}
+:focus-visible{outline:2px solid var(--pink2);outline-offset:3px}
+/* bandeau + nav */
+.top{background:var(--pink);color:#fff;text-align:center;font-size:14px;font-weight:500;padding:8px 16px}
+header{position:sticky;top:0;z-index:50;background:rgba(11,10,13,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-family:Cinzel,serif;font-weight:700;font-size:20px;white-space:nowrap}
+.brand img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+.brand b{color:var(--pink)}
+.links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+.links a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+.links a:hover{color:var(--pink2)}
+.cartbtn{position:relative;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center}
+.cartbtn span{position:absolute;top:-4px;right:-4px;background:var(--pink);color:#fff;font-size:12px;font-weight:700;min-width:22px;height:22px;border-radius:11px;display:grid;place-items:center;padding:0 5px}
+@media(max-width:860px){.links{display:none}.cartbtn{margin-left:auto}}
+/* héros */
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 80% 20%,#3a0a24 0%,var(--bg) 60%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,68px)}
+.hero p{font-size:18px;color:var(--mute);margin:22px 0 30px;max-width:46ch}
+.hero .acts{display:flex;gap:14px;flex-wrap:wrap}
+.crest{position:relative;aspect-ratio:1;max-width:460px;width:100%;justify-self:center}
+.crest img{position:relative;width:100%;height:100%;object-fit:cover;border-radius:50%;box-shadow:0 0 0 1px var(--line),0 30px 90px rgba(232,23,127,.35)}
+.crest::before{content:"";position:absolute;inset:-22px;border-radius:50%;border:1px solid var(--line)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.crest{max-width:300px;order:-1}}
+/* univers */
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 22px;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:12px;transition:transform .2s,border-color .2s}
+.cat:hover{transform:translateY(-4px);border-color:var(--pink)}
+.cat svg{width:44px;height:44px;stroke:var(--pink2)}
+.cat strong{font-family:Cinzel,serif;font-size:20px}
+.cat small{color:var(--mute);font-size:14px}
+@media(max-width:900px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* boutique */
+.shop{background:var(--bg2)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0}
+.pill{min-height:44px;padding:8px 20px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:500}
+.pill[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.prod{background:var(--card);border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column}
+.ph{aspect-ratio:4/5;display:grid;place-items:center;background:linear-gradient(160deg,#2a0b1c,#120f14 70%)}
+.ph svg{width:76px;height:76px;stroke:var(--pink2);opacity:.85}
+.ph img{width:100%;height:100%;object-fit:cover}
+.pb{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pb .tag{font-size:13px;color:var(--pink2);font-weight:600}
+.pb h3{font-size:18px}
+.pb .price{font-weight:700;white-space:nowrap;margin-top:auto;padding-top:8px}
+.pb .btn{min-height:44px;margin-top:10px;width:100%}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+/* histoire */
+.story .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.gen{display:flex;flex-direction:column;gap:18px}
+.gen div{background:var(--card);border-left:0;border-radius:18px;padding:22px 24px;border:1px solid var(--line)}
+.gen b{font-family:Cinzel,serif;font-size:20px;display:block;color:var(--ink)}
+.gen span{color:var(--mute);font-size:15px}
+@media(max-width:760px){.story .wrap{grid-template-columns:minmax(0,1fr)}}
+/* paiement & contact */
+.pay{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
+.pay span{padding:12px 22px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:600}
+.contact{text-align:center;background:linear-gradient(180deg,var(--bg),#2a0b1c)}
+.contact .btn{margin-top:26px}
+footer{padding:28px max(5vw,16px);text-align:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+/* panier */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:90;opacity:0;pointer-events:none;transition:opacity .25s}
+.ov.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:var(--bg2);z-index:100;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.drawer.on{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:24px}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:22px}
+.items{flex:1;overflow:auto;padding:12px 20px}
+.it{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.it .n{flex:1}.it .n b{display:block;font-size:15px}.it .n small{color:var(--mute)}
+.q{display:flex;align-items:center;gap:6px}
+.q button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.empty{color:var(--mute);text-align:center;padding:40px 0}
+.df{padding:16px 20px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.df label{font-size:14px;color:var(--mute)}
+.df input,.df select{width:100%;min-height:46px;font:16px Montserrat,sans-serif;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:18px}
+.err{color:#ff8fb8;font-size:14px;min-height:20px}
+.wa{position:fixed;right:18px;bottom:18px;z-index:40;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="top">Commandez directement sur WhatsApp : <b>+221 77 737 93 66</b></div>
+
+<header>
+  <nav class="nav" aria-label="Navigation principale">
+    <a class="brand" href="#accueil"><img src="logo.jpg" alt=""><span>Neta <b>Prestige</b></span></a>
+    <div class="links">
+      <a href="#boutique">Boutique</a>
+      <a href="#univers">Nos univers</a>
+      <a href="#histoire">Notre histoire</a>
+      <a href="#paiement">Paiement</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="cartbtn" id="openCart" aria-label="Ouvrir le panier">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span id="count">0</span>
+    </button>
+  </nav>
+</header>
+
+<section class="band hero" id="accueil">
+  <div class="wrap">
+    <div>
+      <h1>Maison de l’élégance et du bien-être au féminin</h1>
+      <p>Abayas de Dubaï et du Maroc, parfums de Dubaï, sacs de marque, beauté et bien-être. Chaque pièce est choisie avec soin pour que vous vous sentiez belle, sûre de vous et unique.</p>
+      <div class="acts">
+        <a class="btn" href="#boutique">Découvrir la boutique</a>
+        <a class="btn ghost" href="https://wa.me/221777379366">Écrire sur WhatsApp</a>
+      </div>
+    </div>
+    <div class="crest"><img src="logo.jpg" alt="Logo Neta Prestige, monogramme NP couronné"></div>
+  </div>
+</section>
+
+<section class="band" id="univers">
+  <div class="wrap">
+    <h2>Nos univers</h2>
+    <p class="lead">Des produits sélectionnés à Dubaï et au Maroc, pour toutes les occasions.</p>
+    <div class="cats" id="cats"></div>
+  </div>
+</section>
+
+<section class="band shop" id="boutique">
+  <div class="wrap">
+    <h2>La boutique</h2>
+    <div class="filters" id="filters" role="group" aria-label="Filtrer par catégorie"></div>
+    <div class="grid" id="grid"></div>
+    <p class="note">Produits d’exemple : photos, noms et prix à remplacer par le vrai catalogue.</p>
+  </div>
+</section>
+
+<section class="band story" id="histoire">
+  <div class="wrap">
+    <div>
+      <h2>Une histoire de mère à fille</h2>
+      <p class="lead">Neta Prestige est née d’une histoire de famille. L’activité a été lancée par Aissatou Tamba, qui a su faire confiance aux femmes et leur apporter des produits de qualité. Sa fille, Bineta Diatta, a repris le flambeau avec une ambition claire : porter Neta Prestige au sommet, tout en gardant les valeurs de sa mère : authenticité, qualité et respect de chaque cliente.</p>
+    </div>
+    <div class="gen">
+      <div><b>Aissatou Tamba</b><span>La fondatrice : l’idée, la confiance des premières clientes.</span></div>
+      <div><b>Bineta Diatta</b><span>La propriétaire : l’ambition de faire grandir la maison.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="paiement" style="background:var(--bg2)">
+  <div class="wrap">
+    <h2>Commander, c’est simple</h2>
+    <p class="lead">Ajoutez vos articles au panier, remplissez vos informations, et votre commande arrive directement sur notre WhatsApp. Nous vous confirmons la disponibilité et le prix final.</p>
+    <div class="pay"><span>Wave</span><span>Orange Money</span><span>Paiement à la livraison</span></div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2>Une question ? Écrivez-nous</h2>
+    <p class="lead" style="margin:16px auto 0">WhatsApp : <b style="color:var(--ink)">+221 77 737 93 66</b></p>
+    <a class="btn" href="https://wa.me/221777379366">Discuter sur WhatsApp</a>
+  </div>
+</section>
+
+<footer>© <span id="yr"></span> Neta Prestige · Maison de l’élégance et du bien-être au féminin</footer>
+
+<a class="wa" href="https://wa.me/221777379366" aria-label="Écrire sur WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg>
+</a>
+
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer" aria-label="Panier" aria-hidden="true">
+  <div class="dh"><h2>Mon panier</h2><button class="x" id="closeCart" aria-label="Fermer le panier">×</button></div>
+  <div class="items" id="items"></div>
+  <form class="df" id="order" novalidate>
+    <div class="tot"><span>Total</span><span id="total">0 FCFA</span></div>
+    <label for="nom">Nom complet</label><input id="nom" autocomplete="name" required>
+    <label for="tel">Téléphone</label><input id="tel" type="tel" autocomplete="tel" required>
+    <label for="adr">Adresse de livraison</label><input id="adr" autocomplete="street-address" required>
+    <label for="pm">Mode de paiement</label>
+    <select id="pm"><option>Wave</option><option>Orange Money</option><option>Paiement à la livraison</option></select>
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn" type="submit">Commander sur WhatsApp</button>
+  </form>
+</aside>
+
+<script>
+{
+  /* ====== CATALOGUE : modifiez ici ======
+     cat : abayas | parfums | sacs | beaute
+     prix : en FCFA (nombre), ou null pour « Prix sur demande »
+     img : nom du fichier photo (ex. "abaya1.jpg"), ou "" pour l'image par défaut */
+  const WA = '221777379366';
+  const PRODUITS = [
+    {id:'a1', cat:'abayas',  nom:'Abaya brodée de Dubaï',     prix:null, img:''},
+    {id:'a2', cat:'abayas',  nom:'Abaya marocaine en satin',  prix:null, img:''},
+    {id:'a3', cat:'abayas',  nom:'Abaya kimono ouverte',      prix:null, img:''},
+    {id:'p1', cat:'parfums', nom:'Parfum oud de Dubaï',       prix:null, img:''},
+    {id:'p2', cat:'parfums', nom:'Musc blanc de Dubaï',       prix:null, img:''},
+    {id:'s1', cat:'sacs',    nom:'Sac à main de marque',      prix:null, img:''},
+    {id:'s2', cat:'sacs',    nom:'Pochette de soirée',        prix:null, img:''},
+    {id:'b1', cat:'beaute',  nom:'Coffret soin du visage',    prix:null, img:''}
+  ];
+  const CATS = {
+    abayas: {nom:'Abayas',             txt:'Dubaï et Maroc',        ico:'<path d="M9 3h6l1 3-2 2 4 13H6l4-13-2-2z"/>'},
+    parfums:{nom:'Parfums',            txt:'Senteurs de Dubaï',      ico:'<rect x="6" y="9" width="12" height="12" rx="3"/><path d="M10 9V6h4v3M9 3h6v3H9z"/>'},
+    sacs:   {nom:'Sacs de marque',     txt:'Venus de Dubaï',         ico:'<path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'},
+    beaute: {nom:'Beauté & bien-être', txt:'Soins et bien-être',     ico:'<path d="M12 20c-4 0-8-3-9-7 3 0 6 1 9 4 3-3 6-4 9-4-1 4-5 7-9 7z"/><path d="M12 17c-2-3-2-7 0-11 2 4 2 8 0 11z"/>'}
+  };
+
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fcfa = n => n.toLocaleString('fr-FR').replace(/ | /g,' ') + ' FCFA';
+  const svg = (p, cls='') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  let filtre = 'tout';
+  let panier = {};
+  try { panier = JSON.parse(localStorage.getItem('np-panier')) || {}; } catch(e) {}
+  const save = () => { try { localStorage.setItem('np-panier', JSON.stringify(panier)); } catch(e) {} };
+
+  $('#cats').innerHTML = Object.entries(CATS).map(([k,c]) =>
+    `<button class="cat" data-go="${k}">${svg(c.ico)}<strong>${c.nom}</strong><small>${c.txt}</small></button>`).join('');
+
+  function renderFilters(){
+    const opts = [['tout','Tout'], ...Object.entries(CATS).map(([k,c]) => [k,c.nom])];
+    $('#filters').innerHTML = opts.map(([k,n]) =>
+      `<button class="pill" data-f="${k}" aria-pressed="${k===filtre}">${n}</button>`).join('');
+  }
+  function renderGrid(){
+    const list = PRODUITS.filter(p => filtre==='tout' || p.cat===filtre);
+    $('#grid').innerHTML = list.map(p => `
+      <article class="prod">
+        <div class="ph">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.nom)}" loading="lazy">` : svg(CATS[p.cat].ico)}</div>
+        <div class="pb">
+          <span class="tag">${CATS[p.cat].nom}</span>
+          <h3>${esc(p.nom)}</h3>
+          <span class="price">${p.prix ? fcfa(p.prix) : 'Prix sur demande'}</span>
+          <button class="btn" data-add="${p.id}">Ajouter au panier</button>
+        </div>
+      </article>`).join('') || '<p class="lead">Aucun produit dans cette catégorie pour le moment.</p>';
+  }
+  function renderCart(){
+    const ids = Object.keys(panier).filter(id => PRODUITS.some(p => p.id===id));
+    const n = ids.reduce((s,id) => s + panier[id], 0);
+    $('#count').textContent = n;
+    $('#items').innerHTML = ids.length ? ids.map(id => {
+      const p = PRODUITS.find(x => x.id===id);
+      return `<div class="it"><div class="n"><b>${esc(p.nom)}</b><small>${p.prix ? fcfa(p.prix) : 'Prix sur demande'}</small></div>
+        <div class="q"><button data-dec="${id}" aria-label="Retirer un">−</button><span>${panier[id]}</span><button data-inc="${id}" aria-label="Ajouter un">+</button></div></div>`;
+    }).join('') : '<p class="empty">Votre panier est vide.</p>';
+    const somme = ids.reduce((s,id) => s + (PRODUITS.find(x=>x.id===id).prix||0)*panier[id], 0);
+    const surDemande = ids.some(id => !PRODUITS.find(x=>x.id===id).prix);
+    $('#total').textContent = !ids.length ? '0 FCFA' : surDemande ? (somme ? fcfa(somme)+' + à confirmer' : 'À confirmer') : fcfa(somme);
+  }
+  const open = on => { $('#drawer').classList.toggle('on',on); $('#ov').classList.toggle('on',on); $('#drawer').setAttribute('aria-hidden', !on); };
+
+  document.addEventListener('click', e => {
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.f){ filtre = t.dataset.f; renderFilters(); renderGrid(); }
+    if (t.dataset.go){ filtre = t.dataset.go; renderFilters(); renderGrid(); $('#boutique').scrollIntoView(); }
+    if (t.dataset.add){ panier[t.dataset.add] = (panier[t.dataset.add]||0)+1; save(); renderCart(); t.textContent='Ajouté ✓'; setTimeout(()=>t.textContent='Ajouter au panier',1200); }
+    if (t.dataset.inc){ panier[t.dataset.inc]++; save(); renderCart(); }
+    if (t.dataset.dec){ if(--panier[t.dataset.dec] <= 0) delete panier[t.dataset.dec]; save(); renderCart(); }
+  });
+  $('#openCart').addEventListener('click', () => open(true));
+  $('#closeCart').addEventListener('click', () => open(false));
+  $('#ov').addEventListener('click', () => open(false));
+  document.addEventListener('keydown', e => { if (e.key==='Escape') open(false); });
+
+  $('#order').addEventListener('submit', e => {
+    e.preventDefault();
+    const ids = Object.keys(panier);
+    const nom = $('#nom').value.trim(), tel = $('#tel').value.trim(), adr = $('#adr').value.trim();
+    if (!ids.length) { $('#err').textContent = 'Ajoutez au moins un article.'; return; }
+    if (!nom || !tel || !adr) { $('#err').textContent = 'Merci de remplir nom, téléphone et adresse.'; return; }
+    $('#err').textContent = '';
+    const lignes = ids.map(id => { const p = PRODUITS.find(x=>x.id===id); return `• ${p.nom} x${panier[id]}${p.prix ? ' — '+fcfa(p.prix*panier[id]) : ''}`; });
+    const msg = `Bonjour Neta Prestige, je souhaite commander :\n${lignes.join('\n')}\nTotal : ${$('#total').textContent}\n\nNom : ${nom}\nTéléphone : ${tel}\nAdresse : ${adr}\nPaiement : ${$('#pm').value}`;
+    const url = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+    $('#err').innerHTML = `<a href="${url}" target="_blank" rel="noopener">Si WhatsApp ne s’ouvre pas, touchez ici pour envoyer la commande</a>`;
+    try { window.open(url, '_blank') || (location.href = url); } catch(err) {}
+  });
+
+  $('#yr').textContent = new Date().getFullYear();
+  renderFilters(); renderGrid(); renderCart();
+}
+</script>
+</body>
+</html>

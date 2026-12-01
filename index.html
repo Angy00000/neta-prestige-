@@ -42,7 +42,19 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,10,13,.92);backdrop-f
 .cartbtn span{position:absolute;top:-4px;right:-4px;background:var(--pink);color:#fff;font-size:12px;font-weight:700;min-width:22px;height:22px;border-radius:11px;display:grid;place-items:center;padding:0 5px}
 @media(max-width:860px){.links{display:none}.cartbtn{margin-left:auto}}
 /* héros */
-.hero{position:relative;overflow:hidden;min-height:max(680px,calc(100svh - 110px));display:flex;align-items:center;background:#000;isolation:isolate}
+.hero{position:relative;overflow:hidden;min-height:max(680px,calc(100svh - 110px));display:flex;align-items:center;pointer-events:none}
+.hero .txt,.bars{pointer-events:auto}
+/* fond fixe sur toute la page, comme Angy Tech */
+#vit{position:fixed;inset:0;z-index:-2;background:#000;transition:filter .8s ease}
+#vit .pill{pointer-events:auto}
+#vit.deep{filter:blur(18px) brightness(.55) saturate(1.2)}
+#vit.deep .word,#vit.deep .fx,#vit.deep .pill{opacity:0!important;pointer-events:none;transition:opacity .5s}
+#vit .stage{top:var(--navh,105px)}
+#fond{position:fixed;inset:0;z-index:-1;pointer-events:none}
+#fond .fs{position:absolute;inset:0;background-size:cover;background-position:center 25%;opacity:0;transform:scale(1.08);transition:opacity 1.2s ease,transform 7s ease}
+#fond .fs.on{opacity:1;transform:scale(1)}
+#fond.on::after{opacity:1}
+#fond::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;background:radial-gradient(ellipse 120% 90% at 50% 40%,rgba(11,10,13,.35) 0%,rgba(11,10,13,.65) 60%,rgba(11,10,13,.9) 100%)}
 .stage{position:absolute;inset:0;z-index:0}
 .scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.3s ease,visibility 0s 1.3s;background:radial-gradient(60% 70% at 70% 50%,#3a0b26 0%,#12060d 55%,#000 90%)}
 .scene.on{opacity:1;visibility:visible;transition:opacity 1.3s ease}
@@ -106,19 +118,20 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,10,13,.92);backdrop-f
 @media(prefers-reduced-motion:reduce){.scene.on .word,.scene.on .pic figure,.scene.on .shine,.fx i,.hero .txt>*,.bars button.cur span,.pill a,.hero .btn::after{animation:none!important}.reveal{opacity:1;transform:none}}
 /* univers */
 .cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px}
-.cat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 22px;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:12px;transition:transform .2s,border-color .2s}
+.cat{background:rgba(26,23,29,.72);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:20px;padding:26px 22px;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:12px;transition:transform .2s,border-color .2s}
 .cat:hover{transform:translateY(-4px);border-color:var(--pink)}
 .cat svg{width:44px;height:44px;stroke:var(--pink2)}
 .cat strong{font-family:Cinzel,serif;font-size:20px}
 .cat small{color:var(--mute);font-size:14px}
 @media(max-width:900px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* boutique */
-.shop{background:var(--bg2)}
+.band:not(.hero){background:rgba(11,10,13,.62)}
+.shop{background:rgba(20,18,23,.55)!important}
 .filters{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0}
 .pill{min-height:44px;padding:8px 20px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:500}
 .pill[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
-.prod{background:var(--card);border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column}
+.prod{background:rgba(26,23,29,.8);backdrop-filter:blur(10px);border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column}
 .ph{aspect-ratio:4/5;display:grid;place-items:center;background:linear-gradient(160deg,#2a0b1c,#120f14 70%)}
 .ph svg{width:76px;height:76px;stroke:var(--pink2);opacity:.85}
 .ph img{width:100%;height:100%;object-fit:cover}
@@ -131,16 +144,16 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,10,13,.92);backdrop-f
 /* histoire */
 .story .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
 .gen{display:flex;flex-direction:column;gap:18px}
-.gen div{background:var(--card);border-left:0;border-radius:18px;padding:22px 24px;border:1px solid var(--line)}
+.gen div{background:rgba(26,23,29,.72);backdrop-filter:blur(10px);border-left:0;border-radius:18px;padding:22px 24px;border:1px solid var(--line)}
 .gen b{font-family:Cinzel,serif;font-size:20px;display:block;color:var(--ink)}
 .gen span{color:var(--mute);font-size:15px}
 @media(max-width:760px){.story .wrap{grid-template-columns:minmax(0,1fr)}}
 /* paiement & contact */
 .pay{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
-.pay span{padding:12px 22px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:600}
-.contact{text-align:center;background:linear-gradient(180deg,var(--bg),#2a0b1c)}
+.pay span{padding:12px 22px;border-radius:14px;background:rgba(26,23,29,.72);backdrop-filter:blur(10px);border:1px solid var(--line);font-weight:600}
+.contact{text-align:center;background:linear-gradient(180deg,rgba(11,10,13,.6),rgba(42,11,28,.85))!important}
 .contact .btn{margin-top:26px}
-footer{padding:28px max(5vw,16px);text-align:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer{background:var(--bg);padding:28px max(5vw,16px);text-align:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 /* panier */
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:90;opacity:0;pointer-events:none;transition:opacity .25s}
 .ov.on{opacity:1;pointer-events:auto}
@@ -185,7 +198,7 @@ footer{padding:28px max(5vw,16px);text-align:center;color:var(--mute);font-size:
   </nav>
 </header>
 
-<section class="hero" id="accueil" aria-label="Accueil">
+<div id="vit">
   <div class="stage" id="stage">
     <div class="scene">
       <div class="amb" style="background-image:url('img/abaya1.jpg')"></div>
@@ -213,6 +226,14 @@ footer{padding:28px max(5vw,16px);text-align:center;color:var(--mute);font-size:
     </div>
   </div>
   <div class="fx" id="fx" aria-hidden="true"></div>
+</div>
+<div id="fond" aria-hidden="true">
+  <div class="fs" data-s="univers" style="background-image:url('img/abaya1.jpg')"></div>
+  <div class="fs" data-s="boutique" style="background-image:url('img/abaya2.jpg')"></div>
+  <div class="fs" data-s="histoire" style="background-image:url('img/abaya3.jpg')"></div>
+  <div class="fs" data-s="paiement" style="background-image:url('img/abaya4.jpg')"></div>
+</div>
+<section class="hero" id="accueil" aria-label="Accueil">
   <div class="wrap">
     <div class="txt">
       <span class="kick">Dubaï · Maroc</span>
@@ -257,7 +278,7 @@ footer{padding:28px max(5vw,16px);text-align:center;color:var(--mute);font-size:
   </div>
 </section>
 
-<section class="band" id="paiement" style="background:var(--bg2)">
+<section class="band" id="paiement">
   <div class="wrap">
     <h2>Commander, c’est simple</h2>
     <p class="lead">Ajoutez vos articles au panier, remplissez vos informations, et votre commande arrive directement sur notre WhatsApp. Nous vous confirmons la disponibilité et le prix final.</p>
@@ -408,6 +429,25 @@ footer{padding:28px max(5vw,16px);text-align:center;color:var(--mute);font-size:
   $('#bars').addEventListener('click', e => { const b = e.target.closest('[data-slide]'); if (b) { show(+b.dataset.slide); play(); } });
   show(0); play();
   document.addEventListener('visibilitychange', () => document.hidden ? clearInterval(timer) : play());
+
+  /* fond fixe : flou quand on quitte l'accueil, fondu d'abaya selon la section */
+  const vit = $('#vit');
+  const setNav = () => document.documentElement.style.setProperty('--navh', ($('header').getBoundingClientRect().bottom) + 'px');
+  setNav(); addEventListener('resize', setNav);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(en => vit.classList.toggle('deep', !en[0].isIntersecting), {threshold:.35}).observe($('#accueil'));
+    const alias = {contact:'paiement'}, vis = {}, ids = ['univers','boutique','histoire','paiement','contact'];
+    const layers = [...document.querySelectorAll('#fond .fs')];
+    const maj = () => {
+      let best = null, max = 0;
+      ids.forEach(i => { if ((vis[i]||0) > max) { max = vis[i]; best = i; } });
+      const cible = alias[best] || best;
+      layers.forEach(l => l.classList.toggle('on', l.dataset.s === cible && max > .15));
+      $('#fond').classList.toggle('on', layers.some(l => l.classList.contains('on')));
+    };
+    const io2 = new IntersectionObserver(es => { es.forEach(e => { vis[e.target.id] = e.isIntersecting ? e.intersectionRect.height / innerHeight : 0; }); maj(); }, {threshold:[0,.1,.2,.3,.4,.5,.6,.7,.8,.9,1]});
+    ids.forEach(i => { const s = document.getElementById(i); if (s) io2.observe(s); });
+  }
 
   /* paillettes */
   const cols = ['#E8177F','#FF6FB0','#ffffff','#E9C27A'];
